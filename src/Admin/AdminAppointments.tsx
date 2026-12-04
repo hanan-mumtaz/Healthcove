@@ -12,7 +12,7 @@ const AdminAppointments = () => {
   const fetchAppointments = async () => {
     try {
       setLoading(true);
-      const res = await API.get('/appointments/all'); 
+      const res = await API.get('/appointments');
       setAppointments(res.data);
     } catch (err) {
       console.error("Failed to fetch appointments:", err);
@@ -28,7 +28,7 @@ const AdminAppointments = () => {
   // --- FUNCTION: Update Status (Real API Call) ---
   const handleUpdateStatus = async (id: string, newStatus: string) => {
     try {
-      await API.patch(`/appointments/${id}/status`, { status: newStatus });
+      await API.put(`/appointments/${id}/status`, { status: newStatus });
       setAppointments(prev => 
         prev.map(apt => apt._id === id ? { ...apt, status: newStatus } : apt)
       );
@@ -50,8 +50,8 @@ const AdminAppointments = () => {
   };
 
   const filteredAppointments = appointments.filter(apt =>
-    apt.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    apt.healthIssue.toLowerCase().includes(searchTerm.toLowerCase())
+    (apt.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (apt.healthIssue || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -104,7 +104,7 @@ const AdminAppointments = () => {
                     <div className={`w-20 h-20 rounded-[1.8rem] flex items-center justify-center text-white font-black text-3xl shadow-lg transition-all ${
                       apt.status === 'completed' ? 'bg-slate-400' : 'bg-gradient-to-br from-Mg to-Lg'
                     }`}>
-                      {apt.name.charAt(0)}
+                      {(apt.name || '?').charAt(0)}
                     </div>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
@@ -145,7 +145,8 @@ const AdminAppointments = () => {
                   {/* ACTIONS */}
                   <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
                     <a 
-                      href={`https://wa.me/${apt.phone.replace(/[^0-9]/g, '')}`} 
+                      href={apt.phone ? `https://wa.me/${apt.phone.replace(/[^0-9]/g, '')}` : '#'}
+                      aria-disabled={!apt.phone}
                       target="_blank" 
                       rel="noreferrer"
                       className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white rounded-2xl font-bold hover:shadow-lg hover:shadow-green-500/20 transition-all active:scale-95"

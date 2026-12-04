@@ -37,6 +37,7 @@ import ManageReviews from './Admin/ManageReviews';
 import ChatBot from './components/ChatBot';
 import MealPlanner from './pages/MealPlanner';
 import AppointmentScheduling from './pages/AppointmentScheduling';
+import ForgotPassword from './pages/ForgotPassword';
 
 /* --- SCROLL TO TOP HELPER --- */
 function ScrollToTop() {
@@ -118,7 +119,7 @@ const [reviews, setReviews] = useState<any[]>([]);
   {/* Upper-right soft sunlight bloom */}
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute top-2 -right-10 h-90 w-90 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.28)_0%,rgba(167,243,208,0.09)_45%,transparent_72%)] blur-2xl"
+    className="pointer-events-none absolute top-4 -right-10 h-90 w-90 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.28)_0%,rgba(167,243,208,0.09)_45%,transparent_72%)] blur-2xl"
   />
 
   <div className="group relative w-72 sm:w-80 md:w-[373px]">
@@ -131,7 +132,7 @@ const [reviews, setReviews] = useState<any[]>([]);
     {/* Main Portrait Container */}
     <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-t-white/75 border-r-white/60 border-l-[#123830]/35 border-b-[#123830]/30 bg-[#47796e] shadow-[-12px_14px_26px_-14px_rgba(8,32,27,0.38)]">
       <img
-        src="https://res.cloudinary.com/dnkaadogz/image/upload/w_800,h_1000,c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
+        src="https://res.cloudinary.com/dnkaadogz/image/upload/c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
         alt="Areej Nutritionist"
         crossOrigin="anonymous"
         decoding="async"
@@ -165,7 +166,9 @@ const [reviews, setReviews] = useState<any[]>([]);
     <div className="absolute -bottom-5 -left-4 sm:-left-6 flex items-center gap-3 rounded-2xl border border-t-white/40 border-r-white/12 border-l-[#0c2620]/50 border-b-[#0c2620]/40 bg-[#10332b]/88 px-4 py-3 text-white shadow-[-10px_12px_22px_-10px_rgba(6,24,20,0.42)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-bl from-emerald-200/25 to-emerald-500/10 border border-t-emerald-200/45 border-r-emerald-200/35 border-l-emerald-200/15 border-b-emerald-200/15 text-emerald-200">
         <svg
-          className="h-4.5 w-4.5"
+          width="18"
+          height="18"
+          className="h-[18px] w-[18px] shrink-0"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -364,6 +367,25 @@ const Navigation = ({ isScrolled, isMobileMenuOpen, toggleMobileMenu, setIsMobil
 };
 
 /* --- MAIN APP --- */
+function FooterNewsletter() {
+  const [email, setEmail] = useState('');
+  const [notice, setNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const subscribe = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setSubmitting(true); setNotice('');
+    try {
+      const response = await API.post('/contact/newsletter', { email });
+      setNotice(response.data.message); setEmail('');
+    } catch (error: any) { setNotice(error.response?.data?.message || 'Subscription could not be saved. Try again.'); }
+    finally { setSubmitting(false); }
+  };
+  return <form onSubmit={subscribe} className="flex flex-col space-y-3">
+    <input type="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="Email Address" aria-label="Newsletter email" className="w-full p-3 bg-white/40 rounded-xl text-sm border focus:ring-2 focus:ring-Mg text-slate-900 outline-none shadow-inner placeholder-slate-700" />
+    <button disabled={submitting} className="bg-Mg text-white px-5 py-3 rounded-xl text-sm font-bold hover:bg-slate-900 shadow-lg transition-all active:scale-95 disabled:opacity-50">{submitting ? 'Subscribing…' : 'Subscribe Now'}</button>
+    {notice && <p role="status" className="text-xs text-slate-800">{notice}</p>}
+  </form>;
+}
+
 function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -470,6 +492,7 @@ if (loading) {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/profile" element={user ? <Profile /> : <Navigate to="/signin" />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/auth-success" element={<AuthSuccess />} />
         <Route path="/calculators" element={<Calculators />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
@@ -532,16 +555,7 @@ if (loading) {
               <div className="flex flex-col">
                 <h3 className="text-lg font-bold mb-6 text-Dg tracking-tight">Newsletter</h3>
                 <p className="text-sm text-slate-900 mb-5">Join 500+ women for weekly health tips.</p>
-                <div className="flex flex-col space-y-3">
-  <input 
-    type="email" 
-    placeholder="Email Address" 
-    className="w-full p-3 bg-white/40 rounded-xl text-sm border focus:ring-2 focus:ring-Mg text-slate-900 outline-none shadow-inner placeholder-slate-700" 
-  />
-  <button className="bg-Mg text-white px-5 py-3 rounded-xl text-sm font-bold hover:bg-slate-900 shadow-lg transition-all active:scale-95">
-    Subscribe Now
-  </button>
-</div>
+                <FooterNewsletter />
               </div>
             </div>
             <div className="mt-8 pt-8 border-t border-gray-200 text-center text-sm">

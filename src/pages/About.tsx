@@ -42,7 +42,7 @@ function About() {
       {/* Capsule Portrait Container */}
       <div className="relative overflow-hidden rounded-[3rem] sm:rounded-[4.25rem] border border-t-white/70 border-r-white/55 border-l-[#123830]/35 border-b-[#123830]/30 bg-[#47796e] shadow-[-12px_14px_26px_-14px_rgba(8,32,27,0.38)]">
         <img
-          src="https://res.cloudinary.com/dnkaadogz/image/upload/w_800,h_1000,c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
+          src="https://res.cloudinary.com/dnkaadogz/image/upload/c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
           alt="Areej - Student Dietitian"
           crossOrigin="anonymous"
           decoding="async"

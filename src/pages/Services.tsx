@@ -121,7 +121,7 @@ function Services() {
               return (
               <Link
                 key={service._id || index}
-                to={`/services/${service._id || ''}`}
+                to={service._id ? `/services/${service._id}` : '/bookconsultation'}
                 className="group block bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative overflow-hidden"
               >
                 <div className="mb-6 flex justify-center">

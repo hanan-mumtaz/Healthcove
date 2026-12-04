@@ -1,8 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, MessageCircle, Instagram, Linkedin, Facebook, Youtube } from 'lucide-react';
 import ParticleBackground from '../components/ParticleBackground';
+import API from '../services/api';
 
 function Contact() {
+  const [form, setForm] = useState({ name: '', subject: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
+  const [formNotice, setFormNotice] = useState('');
+  const submitMessage = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setSending(true); setFormNotice('');
+    try {
+      const response = await API.post('/contact/message', form);
+      setFormNotice(response.data.message); setForm({ name: '', subject: '', email: '', message: '' });
+    } catch (error: any) {
+      setFormNotice(error.response?.data?.message || 'Message could not be sent. Please try again.');
+    } finally { setSending(false); }
+  };
   const contactInfo = [
     {
     icon: MessageCircle,
@@ -128,18 +141,20 @@ function Contact() {
             {/* Contact Form */}
             <div className="bg-white/40 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/50">
               <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={submitMessage}>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <Input label="Name" placeholder="Your Name" />
-                  <Input label="Subject" placeholder="e.g. PCOS Inquiry" />
+                  <Input label="Name" name="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required placeholder="Your Name" />
+                  <Input label="Subject" name="subject" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })} required placeholder="e.g. PCOS Inquiry" />
                 </div>
-                <Input label="Email" type="email" placeholder="email@example.com" />
-                <Textarea label="Your Message" placeholder="How can Areej help you?" />
+                <Input label="Email" name="email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required placeholder="email@example.com" />
+                <Textarea label="Your Message" name="message" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} required placeholder="How can Areej help you?" />
+                {formNotice && <p role="status" className="text-sm font-semibold text-Mg">{formNotice}</p>}
                 <button
                   type="submit"
+                  disabled={sending}
                   className="w-full bg-gradient-to-r from-Mg to-Lg text-white py-4 rounded-2xl font-bold hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2"
                 >
-                  Send Message
+                  {sending ? 'Sending…' : 'Send Message'}
                   <Send className="w-4 h-4" />
                 </button>
               </form>
@@ -187,21 +202,29 @@ function Contact() {
 }
 
 /* Reusable Styled Components */
-const Input = ({ label, type = "text", placeholder }) => (
+const Input = ({ label, type = "text", name, value, onChange, required, placeholder }) => (
   <div>
     <label className="block text-xs font-bold uppercase tracking-wider text-[#1e3a36] mb-2 ml-1">{label}</label>
     <input
       type={type}
+      name={name}
+      value={value}
+      onChange={onChange}
+      required={required}
       placeholder={placeholder}
 className="w-full px-4 py-3 rounded-xl bg-white/70 backdrop-blur-md border border-white/40 text-slate-900 font-medium placeholder-slate-500 focus:ring-2 focus:ring-Mg focus:bg-white/90 transition-all outline-none shadow-sm"    />
   </div>
 );
 
-const Textarea = ({ label, placeholder }) => (
+const Textarea = ({ label, name, value, onChange, required, placeholder }) => (
   <div>
     <label className="block text-xs font-bold uppercase tracking-wider text-[#1e3a36] mb-2 ml-1">{label}</label>
     <textarea
       rows={4}
+      name={name}
+      value={value}
+      onChange={onChange}
+      required={required}
       placeholder={placeholder}
       className="w-full px-4 py-3 rounded-xl bg-white/70 backdrop-blur-md border border-white/40 text-slate-900 font-medium placeholder-slate-500 focus:ring-2 focus:ring-Mg focus:bg-white/90 transition-all outline-none resize-none"
     />

@@ -53,53 +53,60 @@ const response = await API.post('/users/login', formData);
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-50 to-indigo-50">
+    <section className="min-h-screen flex items-center justify-center bg-[radial-gradient(ellipse_at_88%_8%,rgba(255,253,242,0.96)_0%,rgba(209,250,229,0.62)_18%,rgba(71,121,110,0.16)_40%,transparent_62%),linear-gradient(135deg,#e9f1ed_0%,#edf0f7_54%,#e2e8f0_100%)]">
       <ParticleBackground />
       
-      <div className="max-w-md w-full mx-auto p-8 bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl">
-        <h2 className="text-3xl font-bold text-center mb-8">
-          Welcome <span className="text-Lg">Back</span>
+      <div className="group relative w-full max-w-md mx-auto px-3 py-4">
+        <div aria-hidden="true" className="absolute inset-3 translate-x-1.5 translate-y-2 rounded-[2rem] border border-white/15 bg-[#123830]/14 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2.5" />
+        <div className="relative isolate overflow-hidden rounded-[2rem] border border-t-white/70 border-r-white/55 border-l-[#123830]/35 border-b-[#123830]/30 bg-[#47796e] p-8 shadow-[-12px_14px_26px_-14px_rgba(8,32,27,0.48)]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_96%,rgba(12,38,32,0.34)_0%,rgba(12,38,32,0.10)_42%,transparent_72%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/20" />
+       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_8%,rgba(255,253,242,0.20)_0%,rgba(255,253,242,0.05)_38%,transparent_70%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(225deg,rgba(255,253,242,0.12)_0%,transparent_48%,rgba(15,46,39,0.26)_100%)]" />
+         <div className="relative z-10">
+        <h2 className="text-3xl font-bold text-center mb-8 text-white">
+          Welcome <span className="text-Dg">Back</span>
         </h2>
         
         {error && (
-          <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-4 border border-red-200 text-sm">
+          <div className="bg-red-500/15 text-red-100 p-3 rounded-lg mb-4 border border-red-200/25 text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="relative">
-            <Mail className="absolute top-3 left-3 w-5 h-5 text-gray-400" />
+            <Mail className="absolute top-3 left-3 w-5 h-5 text-emerald-800/70" />
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="Email Address"
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-Lg"
+              className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/90 bg-white/90 text-slate-900 font-medium placeholder:text-slate-600 placeholder:opacity-100 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-300/25"
               required
             />
           </div>
 
           <div className="relative">
-            <Lock className="absolute top-3 left-3 w-5 h-5 text-gray-400" />
+            <Lock className="absolute top-3 left-3 w-5 h-5 text-emerald-800/70" />
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Password"
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-Lg"
+              className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/90 bg-white/90 text-slate-900 font-medium placeholder:text-slate-600 placeholder:opacity-100 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-300/25"
               required
             />
           </div>
 
           <div className="flex justify-between items-center">
             <label className="flex items-center cursor-pointer">
-              <input type="checkbox" className="mr-2" />
-              <span className="text-sm text-gray-600">Remember me</span>
+              <input type="checkbox" className="mr-2 accent-emerald-300" />
+              <span className="text-sm text-emerald-50/85">Remember me</span>
             </label>
-            <Link to="/forgot-password" className="text-sm text-Lg hover:underline">
+            <Link to="/forgot-password" className="text-sm text-emerald-200 hover:text-white hover:underline">
               Forgot Password?
             </Link>
           </div>
@@ -114,9 +121,9 @@ const response = await API.post('/users/login', formData);
         </form>
 
         <div className="relative flex items-center my-4">
-          <div className="flex-grow border-t border-gray-300"></div>
-          <span className="px-3 text-gray-500">or</span>
-          <div className="flex-grow border-t border-gray-300"></div>
+          <div className="flex-grow border-t border-white/20"></div>
+          <span className="px-3 text-emerald-100/65">or</span>
+          <div className="flex-grow border-t border-white/20"></div>
         </div>
 
         <div className="text-center mb-6">
@@ -158,12 +165,14 @@ const response = await API.post('/users/login', formData);
           </button>
         </div>
 
-        <p className="text-center mt-6 text-gray-600">
+        <p className="text-center mt-6 text-emerald-50/85">
           Don't have an account?{' '}
-          <Link to="/signup" className="text-Lg hover:underline font-semibold">
+          <Link to="/signup" className="text-Dg hover:text-white hover:underline font-semibold">
             Sign Up
           </Link>
         </p>
+        </div>
+        </div>
       </div>
     </section>
   );

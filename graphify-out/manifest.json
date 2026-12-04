@@ -1,9 +1,9 @@
 {
   ".github/workflows/deploy-frontend.yml": {
     "mtime": 1796388592.3412797,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1277633,
     "ast_hash": "d98a55dcd15b831e00dece1b1a30beef",
-    "semantic_hash": ""
+    "semantic_hash": "d98a55dcd15b831e00dece1b1a30beef"
   },
   "eslint.config.js": {
     "mtime": 1739853152.0,
@@ -37,9 +37,9 @@
   },
   "healthcove_server/controllers/authController.js": {
     "mtime": 1796388592.372942,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1294396,
     "ast_hash": "3739db92db62f03216d3885735455817",
-    "semantic_hash": ""
+    "semantic_hash": "3739db92db62f03216d3885735455817"
   },
   "healthcove_server/controllers/blogController.js": {
     "mtime": 1779219564.647145,
@@ -49,9 +49,9 @@
   },
   "healthcove_server/controllers/chatController.js": {
     "mtime": 1796388592.372942,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1294396,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "healthcove_server/controllers/reviewController.js": {
     "mtime": 1796388592.373938,
@@ -91,9 +91,9 @@
   },
   "healthcove_server/models/User.js": {
     "mtime": 1796388592.4079373,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.132503,
     "ast_hash": "3178442ef3193a3601129b0e3993bafb",
-    "semantic_hash": ""
+    "semantic_hash": "3178442ef3193a3601129b0e3993bafb"
   },
   "healthcove_server/models/review.js": {
     "mtime": 1775026142.881196,
@@ -127,9 +127,9 @@
   },
   "healthcove_server/routes/chat.js": {
     "mtime": 1796388592.44819,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.133503,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "healthcove_server/routes/reviews.js": {
     "mtime": 1774982349.0785303,
@@ -145,9 +145,9 @@
   },
   "healthcove_server/routes/users.js": {
     "mtime": 1796388592.480062,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1345024,
     "ast_hash": "ecf994df3d1c4082dc97c4744cb94e26",
-    "semantic_hash": ""
+    "semantic_hash": "ecf994df3d1c4082dc97c4744cb94e26"
   },
   "healthcove_server/scripts/seedBlogs.js": {
     "mtime": 1779220509.4671454,
@@ -169,9 +169,9 @@
   },
   "healthcove_server/server.js": {
     "mtime": 1796388592.480062,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1355028,
     "ast_hash": "609ab5d7850b2b132becc301e86be6fe",
-    "semantic_hash": ""
+    "semantic_hash": "609ab5d7850b2b132becc301e86be6fe"
   },
   "healthcove_server/vercel.json": {
     "mtime": 1778788453.3982744,
@@ -180,10 +180,10 @@
     "semantic_hash": "5d5d871edf0a4d7e8f2ee84be4d5f759"
   },
   "package.json": {
-    "mtime": 1796388592.5177143,
-    "seen": 1796396292.2925668,
-    "ast_hash": "2e6a6d7ae0b14af35ee2457441693869",
-    "semantic_hash": ""
+    "mtime": 1796396415.0938025,
+    "seen": 1796397904.1364875,
+    "ast_hash": "fa7678869416588ca1d1a99b6d150c75",
+    "semantic_hash": "fa7678869416588ca1d1a99b6d150c75"
   },
   "postcss.config.js": {
     "mtime": 1739853152.0,
@@ -193,51 +193,51 @@
   },
   "src/Admin/AdminAppointments.tsx": {
     "mtime": 1796388036.1247382,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1364875,
     "ast_hash": "94cbaf4d685239e05e092d600ab736a9",
-    "semantic_hash": ""
+    "semantic_hash": "94cbaf4d685239e05e092d600ab736a9"
   },
   "src/Admin/AdminBlog.tsx": {
     "mtime": 1796388036.1720104,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1364875,
     "ast_hash": "c5ca85e7c4c2cced50ca5ec584eb2eb8",
-    "semantic_hash": ""
+    "semantic_hash": "c5ca85e7c4c2cced50ca5ec584eb2eb8"
   },
   "src/Admin/AdminDashboard.tsx": {
     "mtime": 1796388031.2559166,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1364875,
     "ast_hash": "6ccddf87ec84193aa738eeefd20f0e34",
-    "semantic_hash": ""
+    "semantic_hash": "6ccddf87ec84193aa738eeefd20f0e34"
   },
   "src/Admin/AdminProfile.tsx": {
     "mtime": 1796388031.2692049,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1364875,
     "ast_hash": "f6f2744449e95f8570f738e66eeb3ef5",
-    "semantic_hash": ""
+    "semantic_hash": "f6f2744449e95f8570f738e66eeb3ef5"
   },
   "src/Admin/AdminServices.tsx": {
     "mtime": 1796388031.2692049,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1375039,
     "ast_hash": "bfd7ecee2d6c18c2b5787a0aa02a295a",
-    "semantic_hash": ""
+    "semantic_hash": "bfd7ecee2d6c18c2b5787a0aa02a295a"
   },
   "src/Admin/ManageReviews.tsx": {
     "mtime": 1796388031.2692049,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1375039,
     "ast_hash": "7f1111c02e81b86aa3e44f84710fb5be",
-    "semantic_hash": ""
+    "semantic_hash": "7f1111c02e81b86aa3e44f84710fb5be"
   },
   "src/App.tsx": {
-    "mtime": 1796394365.4706745,
-    "seen": 1796396292.2925668,
-    "ast_hash": "0c460551b0bc1c0b3c24b522f5ffe240",
-    "semantic_hash": ""
+    "mtime": 1796397439.6430337,
+    "seen": 1796397904.1375039,
+    "ast_hash": "b1ce9e4f351b8d25b29bb7076293c38e",
+    "semantic_hash": "b1ce9e4f351b8d25b29bb7076293c38e"
   },
   "src/Authenticator/AuthContext.tsx": {
     "mtime": 1796388031.272889,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1375039,
     "ast_hash": "b9d4abd4203b180ef83ac8a8a326311b",
-    "semantic_hash": ""
+    "semantic_hash": "b9d4abd4203b180ef83ac8a8a326311b"
   },
   "src/chatbot.types.ts": {
     "mtime": 1779277372.2726605,
@@ -277,16 +277,16 @@
     "semantic_hash": "5539db94cfd8fad79e48b35f3ea25429"
   },
   "src/pages/About.tsx": {
-    "mtime": 1796394494.6232967,
-    "seen": 1796396292.2925668,
-    "ast_hash": "5e39c61d8047eced6613d642d591bee9",
-    "semantic_hash": ""
+    "mtime": 1796397480.910562,
+    "seen": 1796397904.139502,
+    "ast_hash": "2c37cc2c61a1cc9842a70490d6900f49",
+    "semantic_hash": "2c37cc2c61a1cc9842a70490d6900f49"
   },
   "src/pages/AppointmentScheduling.tsx": {
     "mtime": 1796388031.276411,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.139502,
     "ast_hash": "8b01f27c6e3a6e813b1a474bbfd83282",
-    "semantic_hash": ""
+    "semantic_hash": "8b01f27c6e3a6e813b1a474bbfd83282"
   },
   "src/pages/AuthSuccess.tsx": {
     "mtime": 1775024392.959844,
@@ -296,81 +296,81 @@
   },
   "src/pages/Blog.tsx": {
     "mtime": 1796388031.276411,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.139502,
     "ast_hash": "791f7a2ea52931e03ae40e52ab784e0b",
-    "semantic_hash": ""
+    "semantic_hash": "791f7a2ea52931e03ae40e52ab784e0b"
   },
   "src/pages/BookingSucess.tsx": {
     "mtime": 1796388031.276411,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.139502,
     "ast_hash": "30b44807f13a796ebf1ab3b7d938a03e",
-    "semantic_hash": ""
+    "semantic_hash": "30b44807f13a796ebf1ab3b7d938a03e"
   },
   "src/pages/Calculators.tsx": {
     "mtime": 1796388031.2842388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.140502,
     "ast_hash": "0bf1c5a8dcb20fe51b4373bf4b8fccb5",
-    "semantic_hash": ""
+    "semantic_hash": "0bf1c5a8dcb20fe51b4373bf4b8fccb5"
   },
   "src/pages/Contact.tsx": {
-    "mtime": 1796396130.1918676,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2274199,
+    "seen": 1796397904.140502,
     "ast_hash": "ef498bcecb3e4cbeb8bfd751a3ef377c",
-    "semantic_hash": ""
+    "semantic_hash": "ef498bcecb3e4cbeb8bfd751a3ef377c"
   },
   "src/pages/MealPlanner.tsx": {
     "mtime": 1796388031.2842388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.140502,
     "ast_hash": "42e6727fecf35f66a236b9126dbec82b",
-    "semantic_hash": ""
+    "semantic_hash": "42e6727fecf35f66a236b9126dbec82b"
   },
   "src/pages/MyProfile.tsx": {
-    "mtime": 1796388598.283001,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2274199,
+    "seen": 1796397904.140502,
     "ast_hash": "14dbe2c1b5f201fa9e75480eb59c811d",
-    "semantic_hash": ""
+    "semantic_hash": "14dbe2c1b5f201fa9e75480eb59c811d"
   },
   "src/pages/ReviewsPage.tsx": {
     "mtime": 1796388031.2842388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.140502,
     "ast_hash": "73df3bb78ca85d5551d510061443621d",
-    "semantic_hash": ""
+    "semantic_hash": "73df3bb78ca85d5551d510061443621d"
   },
   "src/pages/ServiceDetail.tsx": {
     "mtime": 1796388031.2842388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.140502,
     "ast_hash": "4298be53cfcad918f74ff243cecef21b",
-    "semantic_hash": ""
+    "semantic_hash": "4298be53cfcad918f74ff243cecef21b"
   },
   "src/pages/Services.tsx": {
     "mtime": 1796388031.2842388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.140502,
     "ast_hash": "db5ff81cd1753bb2238744e6e6442d3b",
-    "semantic_hash": ""
+    "semantic_hash": "db5ff81cd1753bb2238744e6e6442d3b"
   },
   "src/pages/SignIn.tsx": {
     "mtime": 1796388031.28525,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "6844895c9b72d26ee3ba93dd54edfc21",
-    "semantic_hash": ""
+    "semantic_hash": "6844895c9b72d26ee3ba93dd54edfc21"
   },
   "src/pages/SignUp.tsx": {
     "mtime": 1796388031.28525,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "9dddc6c5422a0151a348736f6393c11c",
-    "semantic_hash": ""
+    "semantic_hash": "9dddc6c5422a0151a348736f6393c11c"
   },
   "src/pages/SingleBlog.tsx": {
     "mtime": 1796388031.28525,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "bffc5646a970c101b5868148e82a6696",
-    "semantic_hash": ""
+    "semantic_hash": "bffc5646a970c101b5868148e82a6696"
   },
   "src/pages/bookconsultation.tsx": {
     "mtime": 1796388031.289251,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "7dc4869857f83be412f0012a87158c64",
-    "semantic_hash": ""
+    "semantic_hash": "7dc4869857f83be412f0012a87158c64"
   },
   "src/services/api.tsx": {
     "mtime": 1779277372.2766643,
@@ -380,15 +380,15 @@
   },
   "src/services/chatbotService.ts": {
     "mtime": 1796388031.298434,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "71fe56b221ddcd56da576a9a430e449c",
-    "semantic_hash": ""
+    "semantic_hash": "71fe56b221ddcd56da576a9a430e449c"
   },
   "src/services/mealPlanService.ts": {
     "mtime": 1796388031.298434,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1415017,
     "ast_hash": "558e1953b6ee24aab957e58e16997b78",
-    "semantic_hash": ""
+    "semantic_hash": "558e1953b6ee24aab957e58e16997b78"
   },
   "src/vite-env.d.ts": {
     "mtime": 1778781000.6042585,
@@ -422,39 +422,39 @@
   },
   "vite.config.ts": {
     "mtime": 1796388592.5382986,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1434865,
     "ast_hash": "6406398f3ce21349a08d3a6c0557e7bc",
-    "semantic_hash": ""
+    "semantic_hash": "6406398f3ce21349a08d3a6c0557e7bc"
   },
   "healthcove_server/middleware/rateLimiter.js": {
     "mtime": 1796388592.3799388,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1304867,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "healthcove_server/models/ContactMessage.js": {
     "mtime": 1796388592.3899393,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1314864,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "healthcove_server/models/Subscriber.js": {
     "mtime": 1796388592.3288813,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.132503,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "healthcove_server/routes/contact.js": {
     "mtime": 1796388592.4522283,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.133503,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "src/data/defaultServices.ts": {
-    "mtime": 1796388592.51871,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2268765,
+    "seen": 1796397904.1385028,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "index.html": {
     "mtime": 1790250626.1085765,
@@ -481,14 +481,14 @@
     "semantic_hash": ""
   },
   "src/assets/images/Profile.png": {
-    "mtime": 1796389884.5507545,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2202897,
+    "seen": 1796396418.2367156,
     "ast_hash": "047e76b2d60ace60aaf4e53ba682c39f",
     "semantic_hash": ""
   },
   "src/assets/images/d.png": {
-    "mtime": 1796389744.8006756,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2202897,
+    "seen": 1796396418.2367156,
     "ast_hash": "36241b4c5710bc4570c4014ecf405954",
     "semantic_hash": ""
   },
@@ -499,8 +499,8 @@
     "semantic_hash": ""
   },
   "src/assets/images/fs.png": {
-    "mtime": 1739853152.0,
-    "seen": 1796396292.2925668,
+    "mtime": 1796396415.2202897,
+    "seen": 1796396418.2367156,
     "ast_hash": "37925779dd1407bc61105a2521982ac4",
     "semantic_hash": ""
   },
@@ -518,14 +518,14 @@
   },
   "healthcove_server/package-lock.json": {
     "mtime": 1741838158.0,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1434865,
     "ast_hash": "56d8a6034561e01cb523422c4d89804b",
-    "semantic_hash": ""
+    "semantic_hash": "56d8a6034561e01cb523422c4d89804b"
   },
   "package-lock.json": {
     "mtime": 1778792092.2392097,
-    "seen": 1796396292.2925668,
+    "seen": 1796397904.1434865,
     "ast_hash": "f8d82fdd03ff2607cc4acdfa99a4b680",
-    "semantic_hash": ""
+    "semantic_hash": "f8d82fdd03ff2607cc4acdfa99a4b680"
   }
 }

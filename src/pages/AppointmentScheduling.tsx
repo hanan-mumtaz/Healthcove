@@ -1,19 +1,15 @@
-import React, { useState } from 'react';
-import { Calendar, Clock, User, Phone, Mail, MapPin, Check, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calendar, Clock, User, Phone, Mail, Check, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
 import ParticleBackground from '../components/ParticleBackground';
-
-interface AppointmentSlot {
-  id: string;
-  date: Date;
-  time: string;
-  available: boolean;
-  duration: number; // minutes
-}
+import { useAuth } from '../Authenticator/AuthContext';
+import API from '../services/api';
 
 interface BookingData {
   name: string;
   email: string;
   phone: string;
+  age: string;
+  healthIssue: string;
   date: string;
   time: string;
   reason: string;
@@ -117,17 +113,27 @@ const TimeSlots: React.FC<{ selectedTime: string; onSelectTime: (time: string) =
 );
 
 export default function AppointmentScheduling() {
+  const { user } = useAuth();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [step, setStep] = useState<'type' | 'calendar' | 'details' | 'confirmation'>('type');
   const [booking, setBooking] = useState<Partial<BookingData>>({
-    name: '', email: '', phone: '', date: '', time: '', reason: 'initial', notes: '',
+    name: '', email: '', phone: '', age: '', healthIssue: '', date: '', time: '', reason: 'initial', notes: '',
   });
 
-  const handleBookingSubmit = () => {
-    if (!booking.name || !booking.email || !booking.phone || !booking.date || !booking.time) {
+  useEffect(() => { if (user) setBooking(b => ({ ...b, name: b.name || user.name || user.displayName || '', email: b.email || user.email || '' })); }, [user]);
+
+  const handleBookingSubmit = async () => {
+    if (!booking.name || !booking.email || !booking.phone || !booking.age || Number(booking.age) < 1 || !booking.healthIssue || !booking.date || !booking.time) {
       alert('Please fill in all required fields');
       return;
     }
-    setStep('confirmation');
+    setSubmitting(true); setError('');
+    try {
+      await API.post('/appointments/book', { name: booking.name, email: booking.email, phone: booking.phone, age: Number(booking.age), healthIssue: booking.healthIssue, date: booking.date, time: booking.time, message: booking.notes });
+      setStep('confirmation');
+    } catch { setError('Booking could not be submitted. Please try again.'); }
+    finally { setSubmitting(false); }
   };
 
   const updateBooking = (field: keyof BookingData, value: string) => setBooking((b) => ({ ...b, [field]: value }));
@@ -253,7 +259,7 @@ export default function AppointmentScheduling() {
                   <h2 className="text-2xl sm:text-3xl font-bold text-Dg text-center">Your Information</h2>
                 </div>
 
-                <form className="space-y-5">
+                <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); void handleBookingSubmit(); }}>
                   {[
                     { label: 'Full Name *', icon: User, type: 'text', field: 'name', placeholder: 'Your full name' },
                     { label: 'Email Address *', icon: Mail, type: 'email', field: 'email', placeholder: 'your.email@example.com' },
@@ -272,6 +278,10 @@ export default function AppointmentScheduling() {
                       />
                     </div>
                   ))}
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <label className="block text-sm font-bold text-Dg">Age *<input type="number" min="1" value={booking.age || ''} onChange={(e) => updateBooking('age', e.target.value)} className="mt-2 w-full px-4 py-3 border border-emerald-200 rounded-xl" /></label>
+                    <label className="block text-sm font-bold text-Dg">Health concern *<input value={booking.healthIssue || ''} onChange={(e) => updateBooking('healthIssue', e.target.value)} className="mt-2 w-full px-4 py-3 border border-emerald-200 rounded-xl" placeholder="PCOS, pregnancy nutrition, etc." /></label>
+                  </div>
                   <div>
                     <label className="block text-sm font-bold text-Dg mb-2">Additional Notes</label>
                     <textarea
@@ -284,9 +294,10 @@ export default function AppointmentScheduling() {
                   </div>
                 </form>
 
+                {error && <p role="alert" className="mt-4 text-red-600">{error}</p>}
                 <div className="flex gap-4 justify-end mt-8">
                   <button onClick={() => setStep('calendar')} className="px-8 py-3 bg-white border-2 border-Mg text-Mg font-bold rounded-xl hover:bg-Mg/5 transition-all">Back</button>
-                  <button onClick={handleBookingSubmit} className="px-8 py-3 bg-gradient-to-r from-Mg to-Lg text-white font-bold rounded-xl hover:shadow-lg transition-all">Confirm Booking</button>
+                  <button type="submit" disabled={submitting} className="px-8 py-3 bg-gradient-to-r from-Mg to-Lg text-white font-bold rounded-xl hover:shadow-lg transition-all disabled:opacity-50">{submitting ? 'Submitting…' : 'Confirm Booking'}</button>
                 </div>
               </div>
             </div>
@@ -297,7 +308,7 @@ export default function AppointmentScheduling() {
             <div className="bg-white/80 backdrop-blur-md rounded-2xl shadow-2xl p-12 border border-white/40 border-l-4 border-l-Mg text-center">
               <div className="flex flex-col items-center justify-center gap-3 mb-8 cursor-default">
                 <div className="px-4 py-1 bg-gradient-to-r from-Mg to-Lg text-white text-sm font-bold rounded-full shadow-md">Step 4</div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-Dg text-center">Booking Confirmed! 🎉</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold text-Dg text-center">Request Received! 🎉</h2>
               </div>
 
               <div className="mb-6 flex justify-center">
@@ -306,7 +317,7 @@ export default function AppointmentScheduling() {
                 </div>
               </div>
               <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
-                Thank you for booking your consultation. We've sent a confirmation email to <strong>{booking.email}</strong> with all the details.
+                Thank you for requesting a consultation. Areej will contact you to confirm the appointment details.
               </p>
 
               <div className="bg-emerald-50 rounded-2xl p-6 mb-8 space-y-3 text-left max-w-md mx-auto border border-emerald-100">
@@ -331,7 +342,7 @@ export default function AppointmentScheduling() {
                 <button
                   onClick={() => {
                     setStep('type');
-                    setBooking({ name: '', email: '', phone: '', date: '', time: '', reason: 'initial', notes: '' });
+                    setBooking({ name: user?.name || '', email: user?.email || '', phone: '', age: '', healthIssue: '', date: '', time: '', reason: 'initial', notes: '' });
                   }}
                   className="px-8 py-3 bg-gradient-to-r from-Mg to-Lg text-white font-bold rounded-xl hover:shadow-lg transition-all"
                 >

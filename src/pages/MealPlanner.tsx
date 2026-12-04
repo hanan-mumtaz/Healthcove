@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Utensils, Brain, Heart, Zap, Download, Share2 } from 'lucide-react';
 import ParticleBackground from '../components/ParticleBackground';
+import { Link } from 'react-router-dom';
 
 // --- Types & Interfaces ---
 interface MealPlan {
@@ -342,7 +343,7 @@ export default function MealPlanner() {
                   </div>
                   <div className="bg-white/60 rounded-lg p-3">
   <p className="text-xs text-slate-600 mb-1">Duration</p>
-  <p className="text-lg font-bold text-Dg">1-Day Sample</p>
+                  <p className="text-lg font-bold text-Dg">1-Day Sample</p>
 </div>
                 </div>
               </div>
@@ -368,11 +369,11 @@ export default function MealPlanner() {
                 >
                   Generate Another Plan
                 </button>
-                <button className="px-8 py-3 bg-gradient-to-r from-Mg to-Lg text-white font-bold rounded-xl hover:shadow-lg transition-all flex items-center gap-2">
+                <button onClick={() => window.print()} className="px-8 py-3 bg-gradient-to-r from-Mg to-Lg text-white font-bold rounded-xl hover:shadow-lg transition-all flex items-center gap-2">
                   <Download className="w-5 h-5" />
                   Download as PDF
                 </button>
-                <button className="px-8 py-3 bg-white border-2 border-Mg text-Mg font-bold rounded-xl hover:bg-Mg/5 transition-all flex items-center gap-2">
+                <button onClick={() => navigator.share ? navigator.share({ title: 'My HealthCove meal plan', text: JSON.stringify(generatedMeals) }).catch(() => {}) : navigator.clipboard.writeText(JSON.stringify(generatedMeals))} className="px-8 py-3 bg-white border-2 border-Mg text-Mg font-bold rounded-xl hover:bg-Mg/5 transition-all flex items-center gap-2">
                   <Share2 className="w-5 h-5" />
                   Share Plan
                 </button>
@@ -384,9 +385,9 @@ export default function MealPlanner() {
                 <p className="mb-6 opacity-90">
                   Book a 1-on-1 consultation with Areej to customize your meal plan further and get weekly WhatsApp support!
                 </p>
-                <button className="px-8 py-3 bg-white text-Mg font-bold rounded-xl hover:bg-slate-100 transition-all">
+                <Link to="/bookconsultation" className="inline-block px-8 py-3 bg-white text-Mg font-bold rounded-xl hover:bg-slate-100 transition-all">
                   Book Consultation
-                </button>
+                </Link>
               </div>
             </div>
           )}
