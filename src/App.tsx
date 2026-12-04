@@ -12,7 +12,6 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Blog from './pages/Blog';
 import logo from './assets/images/logo.png';
-import log from './assets/images/Profile.png';
 import ParticleBackground from './components/ParticleBackground';
 import SingleBlog from './pages/SingleBlog';
 import ServiceDetail from './pages/ServiceDetail';
@@ -115,14 +114,81 @@ const [reviews, setReviews] = useState<any[]>([]);
                 Book Consultation
               </Link>
             </div>
-            <div className="relative mt-8 md:mt-0">
-              <img
-                loading="lazy"
-                src={log}
-                alt="Areej Nutritionist"
-                className="mx-auto md:ml-10 rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-500 max-w-full h-auto"
-              />
-            </div>
+<div className="relative mt-6 mb-6 md:mt-0 flex justify-center md:justify-start md:ml-28">
+  {/* Upper-right soft sunlight bloom */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute top-2 -right-10 h-90 w-90 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.28)_0%,rgba(167,243,208,0.09)_45%,transparent_72%)] blur-2xl"
+  />
+
+  <div className="group relative w-72 sm:w-80 md:w-[373px]">
+    {/* Offset architectural shadow cast down-left (away from upper-right light) */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 -translate-x-2 translate-y-2 rounded-t-full rounded-b-[2rem] border border-white/15 bg-[#123830]/14 transition-all duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1.5"
+    />
+
+    {/* Main Portrait Container */}
+    <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-t-white/75 border-r-white/60 border-l-[#123830]/35 border-b-[#123830]/30 bg-[#47796e] shadow-[-12px_14px_26px_-14px_rgba(8,32,27,0.38)]">
+      <img
+        src="https://res.cloudinary.com/dnkaadogz/image/upload/w_800,h_1000,c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
+        alt="Areej Nutritionist"
+        crossOrigin="anonymous"
+        decoding="async"
+        className="w-full h-[437px] sm:h-[477px] object-cover object-[center_25%] [backface-visibility:hidden] [transform:translateZ(0)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+
+      {/* Natural top-right sunlight pool + diagonal wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_92%_8%,rgba(255,253,242,0.22)_0%,rgba(255,253,242,0.06)_38%,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(225deg,rgba(255,253,242,0.14)_0%,transparent_48%,rgba(15,46,39,0.28)_100%)]"
+      />
+
+      {/* Asymmetric bottom-left shadow pocket (leaves bottom-right sunlit, grounds the pill) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_96%,rgba(12,38,32,0.48)_0%,rgba(12,38,32,0.16)_42%,transparent_72%)]"
+      />
+
+      {/* Crisp inner hairline rim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-t-full rounded-b-[2rem] ring-1 ring-inset ring-white/20"
+      />
+    </div>
+
+    {/* Glassmorphic Credential Pill seated naturally in the lower-left shadow zone */}
+    <div className="absolute -bottom-5 -left-4 sm:-left-6 flex items-center gap-3 rounded-2xl border border-t-white/40 border-r-white/12 border-l-[#0c2620]/50 border-b-[#0c2620]/40 bg-[#10332b]/88 px-4 py-3 text-white shadow-[-10px_12px_22px_-10px_rgba(6,24,20,0.42)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-bl from-emerald-200/25 to-emerald-500/10 border border-t-emerald-200/45 border-r-emerald-200/35 border-l-emerald-200/15 border-b-emerald-200/15 text-emerald-200">
+        <svg
+          className="h-4.5 w-4.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"
+          />
+        </svg>
+      </div>
+      <div className="pr-1">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/95">
+          Certified Nutritionist
+        </p>
+        <p className="text-[13px] font-medium tracking-tight text-white/95">
+          PCOS, Pregnancy &amp; Sunnah Diet
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </section>

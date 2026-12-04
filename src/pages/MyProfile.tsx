@@ -4,9 +4,23 @@ import ParticleBackground from '../components/ParticleBackground';
 import { useAuth } from '../Authenticator/AuthContext';
 import API from '../services/api';
 
+interface Booking {
+  _id: string;
+  name: string;
+  email: string;
+  phone: string;
+  date: string;
+  time: string;
+  healthIssue?: string;
+  message?: string;
+  status: string;
+  createdAt?: string;
+  id?: string;
+}
+
 const Profile = () => {
   const { user } = useAuth();
-  const [myBookings, setMyBookings] = useState<any[]>([]);
+  const [myBookings, setMyBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -123,7 +137,7 @@ const Profile = () => {
                     </div>
                     
                     <a 
-                      href="https://wa.me/923556403625" 
+                      href="https://wa.me/923491526911" 
                       target="_blank" 
                       rel="noreferrer"
                       className="flex items-center gap-2 text-sm font-bold text-[#25D366] hover:underline"
@@ -149,16 +163,16 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  {/* Areej's Note for the Patient */}
-                  {(booking.message || booking.doctorNote) && (
+                  {/* Consultation Note */}
+                  {booking.message && (
                     <div className="p-5 bg-emerald-50 rounded-2xl border border-emerald-100 flex gap-4">
                       <div className="bg-Mg text-white p-2 h-fit rounded-lg shadow-sm">
                         <Heart className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-Mg uppercase tracking-[0.2em] mb-1">Areej's Preparation Note</p>
+                        <p className="text-[10px] font-black text-Mg uppercase tracking-[0.2em] mb-1">Your Consultation Note</p>
                         <p className="text-sm text-slate-700 font-medium leading-relaxed italic">
-                          "{booking.message || booking.doctorNote}"
+                          "{booking.message}"
                         </p>
                       </div>
                     </div>

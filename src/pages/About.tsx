@@ -24,26 +24,86 @@ function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Hero Section - Areej's Introduction */}
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-r from-Mg to-Lg rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
-              <img 
-                src={n} 
-                alt="Areej - Student Dietitian" 
-                className="relative w-full max-w-md mx-auto rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-500 border-4 border-white/50"
-              />
-            </div>
-            
-            <div className="space-y-6">
-              <h4 className="text-Mg font-bold tracking-widest uppercase text-sm">Virtual Dietitian From AJK, Pakistan</h4>
-              <h1 className="text-4xl md:text-5xl font-bold text-Dg leading-tight">
-                I am <span className="text-Mg">Areej</span>
-              </h1>
-              <p className="text-lg text-Dg leading-relaxed">
-                A passionate <strong>Student Dietitian</strong> and <strong>Women's Health Specialist</strong> dedicated to transforming lives through faith-centered, culturally rooted, and evidence-based nutrition. Currently pursuing my BS in Human Nutrition & Dietetics, I am on a mission to make quality nutrition accessible to every Pakistani woman.
-              </p>
-            </div>
-          </div>
+<div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+  <div className="relative mt-4 mb-4 md:mt-0 flex justify-center md:justify-end md:pr-6">
+    {/* Soft upper-right ambient light wash */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 right-2 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.24)_0%,rgba(167,243,208,0.07)_45%,transparent_72%)] blur-2xl"
+    />
+
+    <div className="group relative w-72 sm:w-80 md:w-[365px]">
+      {/* Subtle offset shadow frame shifted down-left */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -translate-x-2 translate-y-2 rounded-[3rem] sm:rounded-[4.25rem] border border-white/15 bg-[#123830]/14 transition-all duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1.5"
+      />
+
+      {/* Capsule Portrait Container */}
+      <div className="relative overflow-hidden rounded-[3rem] sm:rounded-[4.25rem] border border-t-white/70 border-r-white/55 border-l-[#123830]/35 border-b-[#123830]/30 bg-[#47796e] shadow-[-12px_14px_26px_-14px_rgba(8,32,27,0.38)]">
+        <img
+          src="https://res.cloudinary.com/dnkaadogz/image/upload/w_800,h_1000,c_fill,g_face,q_auto:best,f_auto/v1796392947/output-onlinepngtools_7_oeyxux.png"
+          alt="Areej - Student Dietitian"
+          crossOrigin="anonymous"
+          decoding="async"
+          className="w-full h-[430px] sm:h-[465px] object-cover object-[center_22%] [backface-visibility:hidden] [transform:translateZ(0)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+
+        {/* Upper-right light pool + diagonal sunlight-to-shade wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_10%,rgba(255,253,242,0.2)_0%,rgba(255,253,242,0.05)_40%,transparent_72%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(225deg,rgba(255,253,242,0.12)_0%,transparent_48%,rgba(15,46,39,0.26)_100%)]"
+        />
+
+        {/* Soft lower-left tonal falloff */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_96%,rgba(12,38,32,0.42)_0%,rgba(12,38,32,0.14)_45%,transparent_72%)]"
+        />
+
+        {/* Subtle inner rim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[3rem] sm:rounded-[4.25rem] ring-1 ring-inset ring-white/20"
+        />
+      </div>
+
+      {/* Glassmorphic Pill with top-right specular catchlight & lower-left depth */}
+      <div className="absolute -bottom-4 -left-3 sm:-left-5 flex items-center gap-2.5 overflow-hidden rounded-2xl border border-t-white/40 border-r-white/45 border-l-white/15 border-b-[#0c2620]/45 bg-[#10332b]/75 px-3.5 py-2.5 text-white shadow-[-10px_12px_22px_-10px_rgba(6,24,20,0.42)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
+        {/* Glass light wash from top-right to bottom-left */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(225deg,rgba(255,253,242,0.16)_0%,rgba(255,255,255,0.03)_50%,rgba(8,28,24,0.28)_100%)]"
+        />
+        <span className="relative z-10 h-2 w-2 rounded-full bg-emerald-200 shadow-[0_0_8px_rgba(167,243,208,0.75)]" />
+        <div className="relative z-10">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-200/95">
+            BS Nutrition &amp; Dietetics
+          </p>
+          <p className="text-[12px] font-medium text-white/95">
+            AJK, Pakistan
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div className="space-y-6">
+    <h4 className="text-Mg font-bold tracking-widest uppercase text-sm">
+      Virtual Dietitian From AJK, Pakistan
+    </h4>
+    <h1 className="text-4xl md:text-5xl font-bold text-Dg leading-tight">
+      I am <span className="text-Mg">Areej</span>
+    </h1>
+    <p className="text-lg text-Dg leading-relaxed">
+      A passionate <strong>Student Dietitian</strong> and <strong>Women&apos;s Health Specialist</strong> dedicated to transforming lives through faith-centered, culturally rooted, and evidence-based nutrition. Currently pursuing my BS in Human Nutrition &amp; Dietetics, I am on a mission to make quality nutrition accessible to every Pakistani woman.
+    </p>
+  </div>
+</div>
 
           {/* Stats Section */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">

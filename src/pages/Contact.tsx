@@ -35,8 +35,8 @@ function Contact() {
   ];
 
   const socialLinks = [
-    { icon: Instagram, link: "#", color: "hover:text-pink-500" },
-    { icon: Linkedin, link: "#", color: "hover:text-blue-600" },
+    { icon: Instagram, link: "https://www.instagram.com/areejs.medlife_", color: "hover:text-pink-500" },
+    { icon: Linkedin, link: "https://www.linkedin.com/in/areej-fatima-h/", color: "hover:text-blue-600" },
     { icon: Facebook, link: "#", color: "hover:text-blue-500" },
     { icon: Youtube, link: "#", color: "hover:text-red-600" },
   ];
