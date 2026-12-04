@@ -106,7 +106,7 @@ const response = await API.post('/users/login', formData);
               <input type="checkbox" className="mr-2 accent-emerald-300" />
               <span className="text-sm text-emerald-50/85">Remember me</span>
             </label>
-            <Link to="/forgot-password" className="text-sm text-emerald-200 hover:text-white hover:underline">
+            <Link to="/forgot-password" className="text-sm text-white hover:text-white hover:underline">
               Forgot Password?
             </Link>
           </div>

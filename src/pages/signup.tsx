@@ -48,7 +48,7 @@ const SignUp: React.FC = () => {
   const [googleLoading, setGoogleLoading] = useState(false);
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-[radial-gradient(ellipse_at_88%_8%,rgba(255,253,242,0.96)_0%,rgba(209,250,229,0.62)_18%,rgba(71,121,110,0.16)_40%,transparent_62%),linear-gradient(135deg,#e9f1ed_0%,#edf0f7_54%,#e2e8f0_100%)]">
+    <section className="mt-10 min-h-screen flex items-center justify-center bg-[radial-gradient(ellipse_at_88%_8%,rgba(255,253,242,0.96)_0%,rgba(209,250,229,0.62)_18%,rgba(71,121,110,0.16)_40%,transparent_62%),linear-gradient(135deg,#e9f1ed_0%,#edf0f7_54%,#e2e8f0_100%)]">
         <ParticleBackground />
       
       <div className="group relative w-full max-w-md mx-auto px-3 py-4">

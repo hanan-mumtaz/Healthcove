@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Utensils, Brain, Heart, Zap, Download, Share2 } from 'lucide-react';
 import ParticleBackground from '../components/ParticleBackground';
 import { Link } from 'react-router-dom';
+import API from '../services/api';
 
 // --- Types & Interfaces ---
 interface MealPlan {
@@ -24,53 +25,10 @@ interface UserPreferences {
 
 // --- AI Service Function ---
 // You can keep this here or move it to your chatbotService file!
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent';
-
 const generateMealPlanWithAI = async (preferences: UserPreferences): Promise<MealPlan[]> => {
-  const prompt = `
-    You are an expert clinical dietitian. Generate a 3-day meal plan based on these exact parameters:
-    - Goal: ${preferences.dietaryGoal}
-    - Daily Calories: ${preferences.calorieTarget} kcal
-    - Cuisine: ${preferences.cuisinePreference}
-    - Health Condition: ${preferences.healthCondition}
-    - Allergies: ${preferences.allergies.length > 0 ? preferences.allergies.join(', ') : 'None'}
-
-    Ensure the meals are authentic to the requested cuisine and medically appropriate for the health condition.
-    Ensure the daily total calories sum up closely to exactly ${preferences.calorieTarget} kcal.
-
-    You MUST return ONLY a raw JSON array of objects. Do not include markdown formatting, backticks, or any conversational text.
-    The JSON must strictly match this structure:
-    [
-      {
-        "day": "Day 1",
-        "meals": {
-          "breakfast": { "name": "string", "calories": number, "protein": number, "carbs": number, "fats": number },
-          "lunch": { "name": "string", "calories": number, "protein": number, "carbs": number, "fats": number },
-          "dinner": { "name": "string", "calories": number, "protein": number, "carbs": number, "fats": number },
-          "snacks": { "name": "string", "calories": number, "protein": number, "carbs": number, "fats": number }
-        }
-      }
-    ]
-  `;
-
   try {
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2 }, // Low temp for accurate JSON and math
-      }),
-    });
-
-    const data = await response.json();
-    let jsonString = data.candidates[0].content.parts[0].text;
-    
-    // Clean up markdown backticks if AI includes them
-    jsonString = jsonString.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    
-    return JSON.parse(jsonString);
+    const response = await API.post('/chat/meal-plan', { preferences });
+    return response.data.plan as MealPlan[];
   } catch (error) {
     console.error("Failed to generate meal plan:", error);
     throw new Error("Failed to generate meal plan");

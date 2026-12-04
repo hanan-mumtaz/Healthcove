@@ -38,6 +38,10 @@ import ChatBot from './components/ChatBot';
 import MealPlanner from './pages/MealPlanner';
 import AppointmentScheduling from './pages/AppointmentScheduling';
 import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import LegalPage from './pages/LegalPage';
+import Unsubscribe from './pages/Unsubscribe';
+import AdminMessages from './Admin/AdminMessages';
 
 /* --- SCROLL TO TOP HELPER --- */
 function ScrollToTop() {
@@ -116,13 +120,12 @@ const [reviews, setReviews] = useState<any[]>([]);
               </Link>
             </div>
 <div className="relative mt-6 mb-6 md:mt-0 flex justify-center md:justify-start md:ml-28">
-  {/* Upper-right soft sunlight bloom */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute top-4 -right-10 h-90 w-90 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.28)_0%,rgba(167,243,208,0.09)_45%,transparent_72%)] blur-2xl"
-  />
-
   <div className="group relative w-72 sm:w-80 md:w-[373px]">
+    {/* Upper-mid right sunlight bloom hugging the arch */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-14 -right-3 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(240,253,244,0.32)_0%,rgba(167,243,208,0.12)_42%,transparent_70%)] blur-2xl"
+    />
     {/* Offset architectural shadow cast down-left (away from upper-right light) */}
     <div
       aria-hidden="true"
@@ -139,10 +142,10 @@ const [reviews, setReviews] = useState<any[]>([]);
         className="w-full h-[437px] sm:h-[477px] object-cover object-[center_25%] [backface-visibility:hidden] [transform:translateZ(0)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
 
-      {/* Natural top-right sunlight pool + diagonal wash */}
+      {/* Natural upper-mid right sunlight pool + diagonal wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_92%_8%,rgba(255,253,242,0.22)_0%,rgba(255,253,242,0.06)_38%,transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_91%_13%,rgba(255,253,242,0.24)_0%,rgba(255,253,242,0.07)_36%,transparent_66%)]"
       />
       <div
         aria-hidden="true"
@@ -163,33 +166,34 @@ const [reviews, setReviews] = useState<any[]>([]);
     </div>
 
     {/* Glassmorphic Credential Pill seated naturally in the lower-left shadow zone */}
-    <div className="absolute -bottom-5 -left-4 sm:-left-6 flex items-center gap-3 rounded-2xl border border-t-white/40 border-r-white/12 border-l-[#0c2620]/50 border-b-[#0c2620]/40 bg-[#10332b]/88 px-4 py-3 text-white shadow-[-10px_12px_22px_-10px_rgba(6,24,20,0.42)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-bl from-emerald-200/25 to-emerald-500/10 border border-t-emerald-200/45 border-r-emerald-200/35 border-l-emerald-200/15 border-b-emerald-200/15 text-emerald-200">
-        <svg
-          width="18"
-          height="18"
-          className="h-[18px] w-[18px] shrink-0"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"
-          />
-        </svg>
-      </div>
-      <div className="pr-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/95">
-          Certified Nutritionist
-        </p>
-        <p className="text-[13px] font-medium tracking-tight text-white/95">
-          PCOS, Pregnancy &amp; Sunnah Diet
-        </p>
-      </div>
-    </div>
+    {/* Glassmorphic Credential Pill seated in the lower-right */}
+<div className="absolute -bottom-5 -right-4 sm:-right-6 flex items-center gap-3 rounded-2xl border border-t-white/40 border-r-white/30 border-l-[#0c2620]/50 border-b-[#0c2620]/40 bg-[#10332b]/88 px-4 py-3 text-white shadow-[-10px_12px_22px_-10px_rgba(6,24,20,0.42)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
+  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-bl from-emerald-200/25 to-emerald-500/10 border border-t-emerald-200/45 border-r-emerald-200/35 border-l-emerald-200/15 border-b-emerald-200/15 text-emerald-200">
+    <svg
+      width="18"
+      height="18"
+      className="h-[18px] w-[18px] shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"
+      />
+    </svg>
+  </div>
+  <div className="pr-1">
+    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300/95">
+      Certified Nutritionist
+    </p>
+    <p className="text-[13px] font-medium tracking-tight text-white/95">
+      PCOS, Pregnancy &amp; Sunnah Diet
+    </p>
+  </div>
+</div>
   </div>
 </div>
           </div>
@@ -493,6 +497,10 @@ if (loading) {
         <Route path="/profile" element={user ? <Profile /> : <Navigate to="/signin" />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/privacy" element={<LegalPage />} />
+        <Route path="/terms" element={<LegalPage />} />
+        <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/auth-success" element={<AuthSuccess />} />
         <Route path="/calculators" element={<Calculators />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
@@ -507,6 +515,7 @@ if (loading) {
           <Route path="blogs" element={<AdminBlogs />} />
           <Route path="services" element={<AdminServices />} />
           <Route path="reviews" element={<ManageReviews />} />
+          <Route path="messages" element={<AdminMessages />} />
         </Route>
         
         <Route path="*" element={<Navigate to="/" />} />
@@ -533,6 +542,8 @@ if (loading) {
                   <li><Link to="/services" className="hover:text-Mg">Services</Link></li>
                   <li><Link to="/blog" className="hover:text-Mg">Blog</Link></li>
                   <li><Link to="/contact" className="hover:text-Mg">Contact</Link></li>
+                  <li><Link to="/privacy" className="hover:text-Mg">Privacy Policy</Link></li>
+                  <li><Link to="/terms" className="hover:text-Mg">Terms &amp; Health Disclaimer</Link></li>
                 </ul>
               </div>
               <div className="flex flex-col">

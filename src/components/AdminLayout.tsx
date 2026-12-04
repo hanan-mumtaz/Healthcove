@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, CalendarCheck, FileText, LogOut, ChevronRight, ExternalLink, Star, Sparkles } from 'lucide-react';
+import { LayoutDashboard, CalendarCheck, FileText, LogOut, ChevronRight, ExternalLink, Star, Sparkles, Inbox } from 'lucide-react';
 import { useAuth } from '../Authenticator/AuthContext';
 import logo from '../assets/images/logo.png';
 
@@ -14,6 +14,7 @@ const AdminLayout = () => {
     { path: '/admin/blogs', icon: FileText, label: 'Manage Blogs' },
     { path: '/admin/services', icon: Sparkles, label: 'Manage Services' },
     { path: '/admin/reviews', icon: Star, label: 'Manage Reviews' },
+    { path: '/admin/messages', icon: Inbox, label: 'Contact Inbox' },
     { path: '/', icon: ExternalLink, label: 'View Live Site' },
 
   ];

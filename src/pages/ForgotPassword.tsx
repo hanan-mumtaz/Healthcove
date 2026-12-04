@@ -2,15 +2,19 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, KeyRound, Mail } from 'lucide-react';
 import ParticleBackground from '../components/ParticleBackground';
+import API from '../services/api';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
+  const [notice, setNotice] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = encodeURIComponent('HealthCove password recovery');
-    const body = encodeURIComponent(`Please help me recover access to my HealthCove account.\n\nAccount email: ${email}`);
-    window.location.href = `mailto:dn.areejfatima.1@gmail.com?subject=${subject}&body=${body}`;
+    setLoading(true); setNotice('');
+    try { const response = await API.post('/users/forgot-password', { email }); setNotice(response.data.message); }
+    catch (error: any) { setNotice(error.response?.data?.message || 'Password reset is unavailable right now.'); }
+    finally { setLoading(false); }
   };
 
   return (
@@ -27,7 +31,7 @@ const ForgotPassword = () => {
             </div>
             <h1 className="text-center text-3xl font-bold text-white">Forgot your<span className="text-Dg"> Password?</span></h1>
             <p className="mt-3 text-center text-sm leading-6 text-emerald-50/85">
-              Enter the email on your account and we’ll open a prefilled recovery request to HealthCove support.
+              Enter the email on your account. If password recovery is available, we’ll send you a secure reset link.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -45,8 +49,9 @@ const ForgotPassword = () => {
                   className="w-full rounded-xl border border-white/90 bg-white/90 py-3.5 pl-12 pr-4 font-medium text-slate-900 placeholder:text-slate-600 placeholder:opacity-100 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-300/25"
                 />
               </div>
-              <button type="submit" className="w-full rounded-xl border border-t-white/35 border-white/15 bg-[#10332b]/80 px-5 py-3.5 font-semibold text-white shadow-[-8px_10px_20px_-12px_rgba(6,24,20,0.55)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#10332b] focus:outline-none focus:ring-4 focus:ring-emerald-200/30">
-                Contact support
+              {notice && <p role="status" className="text-sm text-emerald-50">{notice}</p>}
+              <button type="submit" disabled={loading} className="w-full rounded-xl border border-t-white/35 border-white/15 bg-[#10332b]/80 px-5 py-3.5 font-semibold text-white shadow-[-8px_10px_20px_-12px_rgba(6,24,20,0.55)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-[#10332b] focus:outline-none focus:ring-4 focus:ring-emerald-200/30 disabled:opacity-60">
+                {loading ? 'Sending…' : 'Send reset link'}
               </button>
             </form>
 
